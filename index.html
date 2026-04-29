@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Atur Emosi Yuk 💙</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: #e6f4ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 300px;
+      position: relative;
+    }
+
+    h1 {
+      color: #5aa9e6;
+    }
+
+    p {
+      color: #555;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 10px;
+      transition: 0.2s;
+    }
+
+    #yesBtn {
+      background-color: #87cefa;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #d0ebff;
+      color: #333;
+      position: absolute;
+    }
+
+    .sticker {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="sticker">☁️💙✨</div>
+  <h1>Lagi overthinking ya?</h1>
+  <p>Mau coba atur emosi kamu sekarang?</p>
+
+  <button id="yesBtn">Ya 😊</button>
+  <button id="noBtn">Tidak 😜</button>
+
+  <div id="result" class="hidden">
+    <div class="sticker">🌈🫶💖</div>
+    <h2>Keren banget!</h2>
+    <p>
+      Kamu udah milih buat peduli sama diri sendiri 💙<br><br>
+      Coba tarik napas pelan...<br>
+      Kamu ga harus sempurna kok.<br>
+      Pelan-pelan aja ya, kamu lagi belajar ✨
+    </p>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const result = document.getElementById("result");
+
+  function moveButton() {
+    const container = document.querySelector(".container");
+    const maxX = container.clientWidth - noBtn.offsetWidth;
+    const maxY = container.clientHeight - noBtn.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+  }
+
+  noBtn.addEventListener("mouseover", moveButton);
+  noBtn.addEventListener("click", moveButton);
+
+  yesBtn.addEventListener("click", () => {
+    result.classList.remove("hidden");
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+  });
+</script>
+
+</body>
+</html>
